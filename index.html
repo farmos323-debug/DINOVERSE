@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17251d">
+<meta name="description" content="Dinoverse — collectionne des dinosaures et mène ton équipe au combat.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>DINOVERSE</title>
+<style>
+:root{--bg:#101a15;--panel:#1b2a21;--panel2:#24372b;--line:#3a5140;--cream:#f3e8cd;--ink:#29352b;--gold:#e5bd70;--green:#b7d28d;--muted:#a9b5a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#304432 0,#101a15 65%);color:#f7f2e7;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:82px}
+header{position:sticky;top:0;z-index:5;background:#142119ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 15px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:1000;letter-spacing:3px;font-size:21px;color:var(--gold)}.resources{font-size:12px;color:var(--green);display:flex;gap:10px}
+main{max-width:760px;margin:auto;padding:15px}.hero{background:linear-gradient(135deg,#314a36,#18251d);border:1px solid var(--line);border-radius:20px;padding:20px;margin:6px 0 16px}.hero h1{font-size:27px;margin:0 0 5px}.hero p{color:#d2dbc9;font-size:13px;margin:0 0 15px}
+button{border:0;border-radius:12px;background:var(--gold);color:#1d291f;font-weight:800;padding:12px 15px;font-size:14px;cursor:pointer;touch-action:manipulation}button.secondary{background:#344a39;color:#edf2e4;border:1px solid #58705b}button:disabled{opacity:.4}
+h2{font-size:18px;margin:18px 0 10px}.muted{color:var(--muted);font-size:12px}.page{display:none}.page.active{display:block}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#15221a;border:1px solid var(--line);padding:8px 11px;border-radius:10px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.dcard{background:#b9783f;padding:5px;border-radius:16px;box-shadow:0 5px 15px #0005;color:#2d342a;min-width:0}.art{height:150px;border-radius:12px;background:linear-gradient(145deg,#a8b58c,#617c57);display:grid;place-items:center;position:relative;overflow:hidden}.art span{font-size:70px;filter:drop-shadow(0 8px 4px #24332666)}.art:after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,#24332655)}
+.info{background:var(--cream);border-radius:11px;padding:9px;margin-top:5px;min-height:120px}.name{font-weight:950;font-size:14px}.meta{font-size:10px;color:#6b6b56;display:flex;justify-content:space-between;margin:3px 0 7px}.move{font-size:11px;border-top:1px solid #d5c9ad;padding:5px 0}.rare{color:#81511e;font-weight:900}
+.pack{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:15px;margin:10px 0;display:flex;align-items:center;gap:14px}.pack .symbol{font-size:43px}.pack div:nth-child(2){flex:1}.pack b{display:block}.pack small{color:var(--muted)}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#111d16f5;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px max(5px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+.tabs button{background:transparent;color:#aab8a9;padding:7px 2px;font-size:10px;border-radius:10px}.tabs button.active{background:#304534;color:#e5d19b}.tabs span{display:block;font-size:19px;margin-bottom:2px}
+.battlebox{background:linear-gradient(#304332,#17241c);border:1px solid var(--line);border-radius:17px;padding:14px}.fighters{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fighter{background:#1b2a21;border-radius:12px;padding:12px;text-align:center}.fighter .dino{font-size:50px}.hp{height:8px;background:#503b36;border-radius:10px;overflow:hidden;margin:7px 0}.hp i{display:block;height:100%;background:#a6c77e}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.log{font-size:12px;color:#d4decf;min-height:38px;margin-top:10px}
+.notice{background:#293c30;border:1px solid var(--line);padding:12px;border-radius:12px;font-size:12px;color:#d9e3d3;margin-top:12px}
+@media(min-width:600px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:180px}}
+</style>
+</head>
+<body>
+<header><div class="logo">DINO<span style="color:#f4ead2">VERSE</span></div><div class="resources"><span>🧬 <b id="dna">120</b></span><span>🪨 <b id="amber">80</b></span></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="muted">COLLECTION · STRATÉGIE · COMBATS</div><h1>Le monde des dinosaures t’attend.</h1><p>Ouvre des packs, complète ton bestiaire et compose ton équipe de trois dinosaures.</p><button onclick="show('packs')">Ouvrir un pack</button></div>
+ <div class="stats"><div class="stat">🏆 Trophées : <b id="trophies">0</b></div><div class="stat">🦖 Collection : <b id="count">3</b></div><div class="stat">🎁 Packs gratuits : <b id="free">2</b></div></div>
+ <h2>À la une</h2><div class="notice">Ton aventure commence avec trois espèces. Les cartes partagent toutes la même structure : illustration en haut, fiche de jeu en bas.</div>
+</section>
+<section id="packs" class="page">
+ <h2>Les packs</h2><p class="muted">Deux ouvertures gratuites par jour. Les packs achetés utilisent les ressources du jeu.</p>
+ <div class="pack"><div class="symbol">🌿</div><div><b>Pack Découverte</b><small>1 carte · gratuit quotidien</small></div><button id="freeBtn" onclick="openPack(true)">Ouvrir</button></div>
+ <div class="pack"><div class="symbol">🦴</div><div><b>Pack Fossile</b><small>3 cartes · 45 ADN</small></div><button onclick="openPack(false)">45 ADN</button></div>
+ <div id="packResult" class="notice" hidden></div>
+</section>
+<section id="collection" class="page">
+ <h2>Mon bestiaire</h2><p class="muted">Appuie sur une carte pour consulter sa fiche.</p><div id="collectionGrid" class="cards"></div>
+</section>
+<section id="battle" class="page">
+ <h2>Combat d’entraînement</h2><p class="muted">Affronte une équipe contrôlée par l’ordinateur. Une victoire rapporte des trophées.</p>
+ <div class="battlebox"><div class="fighters">
+  <div class="fighter"><div class="muted">TON DINOSAURE</div><div class="dino" id="myEmoji">🦖</div><b id="myName">Tyrannosaurus rex</b><div class="hp"><i id="myHp" style="width:100%"></i></div><small id="myHpText">100 / 100 PV</small></div>
+  <div class="fighter"><div class="muted">ADVERSAIRE</div><div class="dino" id="enemyEmoji">🦕</div><b id="enemyName">Triceratops</b><div class="hp"><i id="enemyHp" style="width:100%"></i></div><small id="enemyHpText">90 / 90 PV</small></div>
+ </div><div class="actions"><button onclick="attack(22)">Morsure féroce · 22</button><button class="secondary" onclick="attack(14)">Coup rapide · 14</button><button class="secondary" onclick="switchDino()">Changer de dino</button><button class="secondary" onclick="startBattle()">Recommencer</button></div><div class="log" id="battleLog">Choisis une attaque pour commencer.</div></div>
+</section>
+<section id="wiki" class="page"><h2>Guide paléontologique</h2><p class="muted">Les fiches détaillées seront enrichies au fil du développement.</p><div class="notice">Chaque espèce disposera d’une page dédiée : période, formation géologique, répartition, alimentation, taille estimée et particularités scientifiques.</div></section>
+</main>
+<nav class="tabs">
+ <button class="active" data-page="home" onclick="show('home')"><span>🏕️</span>Accueil</button>
+ <button data-page="packs" onclick="show('packs')"><span>🎴</span>Packs</button>
+ <button data-page="collection" onclick="show('collection')"><span>📚</span>Collection</button>
+ <button data-page="battle" onclick="show('battle')"><span>⚔️</span>Combats</button>
+ <button data-page="wiki" onclick="show('wiki')"><span>🦴</span>Guide</button>
+</nav>
+<script>
+const species=[
+{id:'trex',name:'Tyrannosaurus rex',emoji:'🦖',hp:100,attack:'Morsure puissante',rarity:'Remarquable',type:'Prédateur',desc:'Un grand théropode du Crétacé supérieur.'},
+{id:'trike',name:'Triceratops',emoji:'🦕',hp:120,attack:'Charge cornue',rarity:'Commune',type:'Herbivore',desc:'Un cératopsien à trois cornes.'},
+{id:'spino',name:'Spinosaurus',emoji:'🐊',hp:110,attack:'Frappe de voile',rarity:'Épique',type:'Prédateur',desc:'Un grand théropode semi-aquatique.'},
+{id:'stego',name:'Stegosaurus',emoji:'🦕',hp:115,attack:'Queue à pointes',rarity:'Commune',type:'Herbivore',desc:'Un stégosaurien du Jurassique.'},
+{id:'raptor',name:'Velociraptor',emoji:'🦖',hp:85,attack:'Griffes en faucille',rarity:'Remarquable',type:'Prédateur',desc:'Un petit droméosauridé à plumes.'},
+{id:'anky',name:'Ankylosaurus',emoji:'🦕',hp:130,attack:'Massue caudale',rarity:'Épique',type:'Herbivore',desc:'Un ankylosauridé lourdement cuirassé.'}
+];
+let state=JSON.parse(localStorage.getItem('dinoverseSave')||'null')||{owned:['trex','trike','spino'],dna:120,amber:80,trophies:0,free:2,day:new Date().toDateString()};
+function save(){localStorage.setItem('dinoverseSave',JSON.stringify(state));update()}
+function update(){document.getElementById('dna').textContent=state.dna;document.getElementById('amber').textContent=state.amber;document.getElementById('trophies').textContent=state.trophies;document.getElementById('count').textContent=state.owned.length;document.getElementById('free').textContent=state.free;document.getElementById('freeBtn').disabled=state.free<=0;renderCards()}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='battle')startBattle()}
+function card(d){return `<article class="dcard"><div class="art"><span>${d.emoji}</span></div><div class="info"><div class="name">${d.name}</div><div class="meta"><span class="rare">${d.rarity}</span><span>${d.hp} PV</span></div><div class="move">⚔️ ${d.attack}</div><div class="move">◇ ${d.type}</div><div class="move">${d.desc}</div></div></article>`}
+function renderCards(){let el=document.getElementById('collectionGrid');if(el)el.innerHTML=state.owned.map(id=>species.find(d=>d.id===id)).filter(Boolean).map(card).join('')}
+function openPack(free){if(free){if(state.free<=0)return;if(state.day!==new Date().toDateString()){state.day=new Date().toDateString();state.free=2}state.free--}else{if(state.dna<45){alert('Pas assez d’ADN !');return}state.dna-=45}
+let n=free?1:3,got=[];for(let i=0;i<n;i++){let d=species[Math.floor(Math.random()*species.length)];got.push(d);if(!state.owned.includes(d.id))state.owned.push(d.id);else state.dna+=15}
+let box=document.getElementById('packResult');box.hidden=false;box.innerHTML='<b>Pack ouvert !</b><br>'+got.map(d=>d.emoji+' '+d.name).join('<br>')+'<br><small>Une carte déjà possédée rapporte 15 ADN.</small>';save()}
+let me=100,enemy=90,turn=0,active='trex';
+function startBattle(){me=100;enemy=90;turn=0;document.getElementById('battleLog').textContent='Le combat commence ! À toi de jouer.';document.getElementById('myName').textContent=species.find(d=>d.id===active).name;document.getElementById('myEmoji').textContent=species.find(d=>d.id===active).emoji;paintBattle()}
+function paintBattle(){document.getElementById('myHp').style.width=Math.max(0,me)+'%';document.getElementById('enemyHp').style.width=Math.max(0,enemy/90*100)+'%';document.getElementById('myHpText').textContent=Math.max(0,me)+' / 100 PV';document.getElementById('enemyHpText').textContent=Math.max(0,enemy)+' / 90 PV'}
+function attack(dmg){if(me<=0||enemy<=0)return;enemy=Math.max(0,enemy-dmg);if(enemy===0){document.getElementById('battleLog').textContent='Victoire ! Tu gagnes 10 trophées et 20 ADN.';state.trophies+=10;state.dna+=20;save()}else{let hit=10+Math.floor(Math.random()*9);me=Math.max(0,me-hit);document.getElementById('battleLog').textContent='Ton attaque inflige '+dmg+' dégâts. L’adversaire riposte : -'+hit+' PV.';if(me===0)document.getElementById('battleLog').textContent+=' Défaite : relance le combat pour réessayer.'}paintBattle()}
+function switchDino(){let owned=state.owned.map(id=>species.find(d=>d.id===id));let next=owned[(owned.findIndex(d=>d.id===active)+1)%owned.length];active=next.id;me=100;document.getElementById('myName').textContent=next.name;document.getElementById('myEmoji').textContent=next.emoji;document.getElementById('battleLog').textContent='Tu envoies '+next.name+' au combat.';paintBattle()}
+if(state.day!==new Date().toDateString()){state.day=new Date().toDateString();state.free=2}
+update();save();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

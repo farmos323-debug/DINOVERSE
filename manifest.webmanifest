@@ -1,0 +1,12 @@
+{
+  "name": "Dinoverse",
+  "short_name": "Dinoverse",
+  "description": "Collectionne des dinosaures et mène ton équipe au combat.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101a15",
+  "theme_color": "#17251d",
+  "icons": []
+}
